@@ -1,0 +1,102 @@
+EMAIL LINK FIX — EXECUTION REPORT
+=================================
+
+Date: 2026-12-03
+Repository: JonathanLyngdoh/JonathanLyngdoh.github.io
+Local directory: /home/jonathan/myportfolioweb
+Branch: main
+Status: Changes made in the working tree only. No commit, push, or deployment.
+
+PROBLEM
+-------
+The portfolio's email actions used `mailto:` links. On systems without a
+configured default email application (such as Linux Mint), clicking them shows
+"No Apps available".
+
+INSPECTION
+----------
+- Inspected `index.html`: found four `mailto:` links:
+  1. Header "HIRE ME FOR A PROJECT" (Hire Me)
+  2. Hero "Start a project"
+  3. Services "Tell me what you're building"
+  4. Contact "Discuss your project"
+- Inspected `script.js`: no email or mailto handling exists there. The file was
+  not modified.
+- Existing portfolio email address: lyngsjonathan@gmail.com (unchanged).
+
+CHANGES
+-------
+Changed all four email links from `mailto:` to Gmail Compose in the browser.
+Only the `href`, `target`, and `rel` attributes changed. Link text, classes,
+layout, animation and responsive styling were left untouched.
+
+Gmail Compose base URL:
+    https://mail.google.com/mail/?view=cm&fs=1
+
+Updated links and subjects:
+1. Hire Me (header)
+   Subject: Hiring Inquiry
+   URL: https://mail.google.com/mail/?view=cm&fs=1&to=lyngsjonathan@gmail.com&su=Hiring%20Inquiry
+
+2. Start a project (hero)
+   Subject: Project Inquiry
+   URL: https://mail.google.com/mail/?view=cm&fs=1&to=lyngsjonathan@gmail.com&su=Project%20Inquiry
+
+3. Tell me what you're building (services CTA)
+   Subject: Project Inquiry
+   URL: https://mail.google.com/mail/?view=cm&fs=1&to=lyngsjonathan@gmail.com&su=Project%20Inquiry
+
+4. Discuss your project (contact)
+   Subject: Project Discussion
+   URL: https://mail.google.com/mail/?view=cm&fs=1&to=lyngsjonathan@gmail.com&su=Project%20Discussion
+
+Note: The request did not specify a subject for "Discuss your project", so
+"Project Discussion" was used as the appropriate subject. The email address is
+unchanged and no subject is invented for any other link.
+
+All four links now open in a new browser tab and include:
+    target="_blank"
+    rel="noopener noreferrer"
+
+The `&` separators in the URLs are written as `&amp;` in HTML for valid markup.
+
+VALIDATION RESULTS
+------------------
+- Remaining `mailto:` links: 0.
+- Gmail Compose links found: 4, all targeting lyngsjonathan@gmail.com.
+- Subjects parsed and confirmed:
+    Hire Me                 -> Hiring Inquiry
+    Start a project         -> Project Inquiry
+    Tell me what you're...  -> Project Inquiry
+    Discuss your project    -> Project Discussion
+- HTML parsing: PASS. No mismatched or unclosed tags, no duplicate IDs, all
+  internal anchor targets exist.
+- New-tab link safety: PASS. All updated links use
+  rel="noopener noreferrer".
+- Gmail Compose URL checks: PASS. All three unique Gmail URLs returned HTTP 200.
+- Existing external GitHub links: PASS. All returned HTTP 200.
+- JavaScript syntax: PASS (`node --check script.js`; file unchanged).
+- `git diff --check`: clean.
+- Changed files: `index.html` only. `script.js`, `styles.css`, and all existing
+  content remain unchanged.
+- `reports/email-link-fix.txt` is a new report file.
+
+NOTES
+-----
+- Gmail Compose requires the visitor to be signed in to a Google account in the
+  browser. If not signed in, Google will show its sign-in page; the URL itself
+  is valid.
+- No manual deployment was performed.
+
+FILES CHANGED
+-------------
+- index.html
+- reports/email-link-fix.txt (this report)
+
+HOW TO PREVIEW
+--------------
+From /home/jonathan/myportfolioweb:
+
+    python3 -m http.server 8000
+
+Then open http://localhost:8000 and test the four email links.

@@ -1,0 +1,147 @@
+iOS SAFARI MOBILE ARROW FIX — EXECUTION REPORT
+===============================================
+
+Date: 2026-12-03
+Repository: JonathanLyngdoh/JonathanLyngdoh.github.io
+Local directory: /home/jonathan/myportfolioweb
+Branch: main
+Status: Working-tree changes only. No commit, push, or deployment performed.
+
+SUMMARY
+-------
+The mobile "HIRE ME" arrow was a Unicode text character, not an SVG. On iOS
+Safari it could be substituted with a boxed/emoji-style glyph, producing the
+visible square. The mobile arrow now uses a thin inline SVG with no enclosing
+shape. The desktop arrow remains the original text character and its appearance
+is unchanged.
+
+ROOT CAUSE
+----------
+Implementation inspected in index.html:
+
+  <b>↗</b>
+
+- Rendering method: Unicode text character
+- Code point: U+2197 NORTH EAST ARROW
+- Not an SVG, CSS pseudo-element, icon font, or background image
+- No original border/background/shadow was applied by site CSS
+
+iOS Safari may use a color/emoji or symbol fallback for U+2197, which is
+consistent with the reported square/box appearance. The issue is the glyph
+fallback, not a CSS box on the element.
+
+FIX IMPLEMENTED
+---------------
+index.html (header availability link only):
+- Kept the original text arrow for desktop.
+- Added a mobile-only inline SVG arrow with no enclosing shape.
+- Marked the decorative arrow wrapper and SVG aria-hidden.
+- No other buttons or icons were modified.
+
+SVG details:
+- viewBox: 0 0 12 12
+- Display size: 12px x 12px
+- fill: none
+- stroke: currentColor
+- stroke-width: 1.25
+- stroke-linecap: round
+- stroke-linejoin: round
+- Path: M3 9L9 3M4.25 3H9V7.75
+- No bounding box, border, background, shadow, or outline
+
+styles.css (mobile availability section):
+- Desktop: text arrow visible; SVG hidden.
+- At max-width 620px: text arrow hidden; SVG displayed.
+- The mobile arrow is inline-flex, 12px square, non-shrinking, with line-height 0.
+- Explicitly clears background, border, box-shadow, outline, and native
+  appearance on the arrow wrapper and SVG.
+- Existing label, layout, colour, spacing, and animations are preserved.
+
+The arrow inherits the existing acid colour through currentColor:
+rgb(203, 255, 99).
+
+DESKTOP PRESERVATION
+--------------------
+Desktop was compared against the original text-only arrow markup at 1280px.
+The replacement wrapper produced these deltas versus reverting to plain text:
+
+  x:           0
+  y:           0
+  width:       0
+  height:      0
+  link width:  0
+  link height: 0
+
+At 1280px:
+- Text arrow display: inline
+- SVG display: none
+- SVG size: 0 x 0
+- Link size unchanged
+
+MOBILE LAYOUT TESTS
+-------------------
+Tested in headless Chromium with mobile device metrics:
+
+Width  Label     Arrow    Overflow  Nav overlap  Header containment
+370px  HIRE ME   12 x 12  No        No           Yes
+390px  HIRE ME   12 x 12  No        No           Yes
+430px  HIRE ME   12 x 12  No        No           Yes
+1280px Full      Text     No        No           Yes
+
+At all three mobile widths:
+- Text arrow display: none
+- SVG display: block
+- SVG and arrow bounds: 12 x 12
+- SVG colour: rgb(203, 255, 99)
+- Path stroke: rgb(203, 255, 99)
+- Path stroke width: 1.25px
+- Path fill: none
+- Arrow background: transparent
+- Arrow border: 0px on all sides
+- Arrow border style: none
+- Arrow box shadow: none
+- Arrow outline style: none
+- Arrow border radius: 0
+- Same results on the SVG element
+
+Mobile availability right edges matched the header right edge, with no
+horizontal overflow or navigation overlap:
+- 370px: availability/header right edge 354px; nav gap 19.375px
+- 390px: availability/header right edge 370px; nav gap 13.75px
+- 430px: availability/header right edge 410px; nav gap 33.75px
+
+SAFARI COMPATIBILITY
+--------------------
+No WebKit engine or iOS Simulator is available in this environment, so direct
+iOS Safari execution was not possible. Verification used:
+- Standards-based inline SVG, `fill`, `stroke`, `currentColor`, and rounded caps
+- No icon font, emoji presentation, or external dependency
+- Headless Chromium with an iOS Safari user agent at 390px
+
+The iOS-user-agent smoke test produced the same mobile result: text arrow
+hidden, SVG visible, 12 x 12, acid stroke, no border/background/shadow/outline,
+no navigation overlap, and no horizontal overflow.
+
+VALIDATION
+----------
+- HTML parsed successfully
+- No duplicate IDs
+- CSS braces balanced
+- script.js syntax check passed
+- git diff whitespace check passed
+- No `mailto:` links in index.html
+- One mobile SVG arrow and one desktop text arrow present
+- Only the header availability arrow was changed
+
+TEST LIMITATIONS
+----------------
+Headless screenshots were captured at 370px, 390px, 430px, and 1280px, but image
+preview was unavailable in this session. Layout and icon appearance were
+verified through computed styles, DOM geometry, and desktop baseline comparison.
+
+FILES CHANGED
+-------------
+- index.html
+- styles.css
+
+No commit, push, or deployment was performed.

@@ -1,0 +1,181 @@
+CONTACT-LINK AUDIT AND MOBILE HEADER FIX — EXECUTION REPORT
+===========================================================
+
+Date: 2026-12-03
+Repository: JonathanLyngdoh/JonathanLyngdoh.github.io
+Local directory: /home/jonathan/myportfolioweb
+Branch: main
+Status: Working-tree changes only. No commit, push, or deployment performed.
+
+SUMMARY
+-------
+Audited every clickable element across the portfolio. Four email-related
+contact actions were found: Hire Me, Start a project, the Services CTA ("Tell me
+what you're building"), and Discuss your project. All four use Gmail Compose in
+a new browser tab. No `mailto:` links remain.
+
+The Services CTA was confirmed to be an email action, not internal navigation.
+It uses Gmail Compose with the subject "Project Inquiry". Internal navigation,
+GitHub links, and external project links were left unchanged.
+
+The mobile "HIRE ME" label was restored. It now shows the label plus the arrow
+instead of only the arrow. The full desktop label remains "HIRE ME FOR A
+PROJECT".
+
+AUDIT SCOPE
+-----------
+Sections inspected:
+- Header and main navigation
+- Hero section
+- About section
+- Technical Expertise section
+- Services section
+- Work / project section
+- Contact section
+- Footer
+- Skip link
+
+CONTACT-RELATED ELEMENTS
+------------------------
+Original behaviour is relative to the committed version (mailto links). The
+working tree already contained the earlier mailto-to-Gmail conversion from the
+previous task; this audit re-verified all four and made the additional
+General Contact subject and mobile label changes.
+
+1. Header — "HIRE ME FOR A PROJECT" / mobile "HIRE ME"
+   Original: mailto:lyngsjonathan@gmail.com?subject=Project%20inquiry
+   Updated: Gmail Compose
+   Subject: "Hiring Inquiry"
+   URL: https://mail.google.com/mail/?view=cm&fs=1&to=lyngsjonathan@gmail.com&su=Hiring%20Inquiry
+   Behaviour: opens in a new tab with rel="noopener noreferrer"
+
+2. Hero — "Start a project"
+   Original: mailto:lyngsjonathan@gmail.com?subject=Project%20inquiry
+   Updated: Gmail Compose
+   Subject: "Project Inquiry"
+   URL: https://mail.google.com/mail/?view=cm&fs=1&to=lyngsjonathan@gmail.com&su=Project%20Inquiry
+   Behaviour: opens in a new tab with rel="noopener noreferrer"
+
+3. Services — "Tell me what you're building"
+   Original: mailto:lyngsjonathan@gmail.com?subject=Project%20inquiry
+   Updated: Gmail Compose
+   Subject: "Project Inquiry"
+   URL: https://mail.google.com/mail/?view=cm&fs=1&to=lyngsjonathan@gmail.com&su=Project%20Inquiry
+   Classification: email action, not internal navigation
+   Behaviour: opens in a new tab with rel="noopener noreferrer"
+
+4. Contact — "Discuss your project"
+   Original: mailto:lyngsjonathan@gmail.com?subject=Project%20inquiry
+   Updated: Gmail Compose
+   Subject: "General Inquiry"
+   URL: https://mail.google.com/mail/?view=cm&fs=1&to=lyngsjonathan@gmail.com&su=General%20Inquiry
+   Behaviour: opens in a new tab with rel="noopener noreferrer"
+
+Recipient email address: lyngsjonathan@gmail.com (unchanged).
+No prefilled email body existed in the original mailto links, so none was added.
+No email address was invented or changed.
+
+NON-CONTACT LINKS PRESERVED
+---------------------------
+These links were inspected and left unchanged:
+- Skip link: "#main"
+- Header wordmark: "#top"
+- Main navigation: "#about", "#expertise", "#services", "#work", "#contact"
+- Hero "What I can build": "#services"
+- About "See my code on GitHub": GitHub profile
+- Work LendLoop "View on GitHub": LendLoop repository
+- Work WorkTrack "View on GitHub": WorkTrack repository
+- Work "Browse the repositories": GitHub repositories tab
+- Work "Portfolio website": portfolio repository
+- Footer wordmark: "#top"
+- Footer "GITHUB": GitHub profile
+
+The Technical Expertise cards are not clickable and were not changed. Service
+articles are not links and were not changed.
+
+MOBILE "HIRE ME" FIX
+--------------------
+Problem: at the mobile breakpoint the CSS set `.availability` font-size to 0,
+which hid the label and left only the dot and arrow.
+
+Changes:
+- Wrapped the label in `.availability-label` with two spans:
+    `.availability-label-full`  -> "HIRE ME FOR A PROJECT"
+    `.availability-label-short` -> "HIRE ME"
+- Desktop and tablet continue to show the full label.
+- At 620px and below, the short label "HIRE ME" is shown and the long label is
+  hidden.
+- The dot and arrow remain visible. The arrow was not hidden.
+- Added mobile padding, a 34px minimum height, and `flex:none` so the control
+  keeps its width and does not collapse.
+- Reduced the mobile navigation gap to 10px to prevent overlap.
+- The existing colours, typography, dot pulse, hover colour and transitions
+  were preserved.
+
+Headless Brave layout measurements:
+
+  Width  Label shown     Arrow  Availability size  Overlap  Horizontal overflow
+  370px  "HIRE ME"       Yes    74.39 x 34 px      None     None
+  390px  "HIRE ME"       Yes    80.39 x 34 px      None     None
+  430px  "HIRE ME"       Yes    80.39 x 34 px      None     None
+  1280px "HIRE ME FOR A PROJECT" Yes 156.38 x 16 px None   None
+
+Checks confirmed:
+- Label scroll width equals client width (no clipping).
+- Wordmark, navigation, and availability do not overlap.
+- The availability control stays inside the header and viewport.
+- The full desktop label is unchanged.
+
+VALIDATION RESULTS
+------------------
+- HTML parsing: PASS. No mismatched or unclosed tags; no duplicate IDs; all
+  internal anchor targets exist.
+- Implicit link audit: 19 clickable links inspected.
+- `mailto:` links remaining in index.html: 0.
+- Gmail Compose links: 4 total, 3 unique URLs. All returned HTTP 200.
+- Recipient parsed from every Gmail URL: lyngsjonathan@gmail.com.
+- Subjects parsed and confirmed:
+    Hire Me                  -> Hiring Inquiry
+    Start a project          -> Project Inquiry
+    Tell me what you're...   -> Project Inquiry
+    Discuss your project     -> General Inquiry
+- All 4 Gmail links use target="_blank" and rel="noopener noreferrer".
+- GitHub links: 5 unique destinations, all returned HTTP 200.
+- JavaScript syntax: PASS (`node --check script.js`; file unchanged).
+- CSS structure: PASS. Braces, comments and strings balanced.
+- Local static serving: PASS. HTTP 200 for /, /styles.css, /script.js and
+  /profile.jpg.
+- `git diff --check`: clean.
+- Mobile and desktop header geometry tested with headless Brave via the Chrome
+  DevTools Protocol at 370px, 390px, 430px and 1280px.
+
+FILES CHANGED
+-------------
+- index.html
+  - Availability link now uses Gmail Compose and a responsive label.
+  - Contact "Discuss your project" subject changed to "General Inquiry".
+  - The earlier mailto-to-Gmail conversions are present in the working tree.
+- styles.css
+  - Added mobile availability label and spacing rules.
+- reports/contact-link-audit.txt (this report)
+
+No backend, dependencies, contact form service, or new libraries were added.
+No commit, push, or deployment was performed.
+
+NOTES
+-----
+- Gmail Compose requires the visitor to be signed in to a Google account. If
+  not signed in, Google shows its sign-in page; the URL itself is valid.
+- This model cannot visually inspect screenshots, so the responsive check used
+  computed DOM geometry (bounding boxes, scroll widths, and overlap checks)
+  from headless Brave.
+- Final visual confirmation in a normal browser is still recommended.
+
+HOW TO PREVIEW
+--------------
+From /home/jonathan/myportfolioweb:
+
+    python3 -m http.server 8000
+
+Then open http://localhost:8000 and test the four email links at desktop and
+mobile widths.
