@@ -1,0 +1,192 @@
+PORTFOLIO FINAL FIXES — REVIEW, COMMIT AND PUSH REPORT
+======================================================
+
+Date: 2026-12-03
+Repository: JonathanLyngdoh/JonathanLyngdoh.github.io
+Local directory: /home/jonathan/myportfolioweb
+Branch: main
+Previous remote commit reviewed against: 8db5a353e55a0e1f6e8011f488ee0052ee6015a0
+
+SUMMARY
+-------
+The approved contact-link, mobile header, and mobile arrow changes were
+reviewed against origin/main, validated, committed, and pushed. Only the
+intended site files and related execution reports were included. No unrelated
+site content was changed.
+
+FIX COMMIT
+----------
+Commit hash: 1b6755bce4befd1dd5ab52229db1ccbcf22da0f5
+Short hash: 1b6755b
+Message: fix: improve portfolio contact links and mobile header
+Files changed: 6
+Insertions: 539
+Deletions: 4
+
+PUSH VERIFICATION
+-----------------
+Command: git push origin main
+Result: SUCCESS
+Push detail: 8db5a35..1b6755b  main -> main
+
+Remote verification immediately after the fix push:
+
+    git ls-remote origin refs/heads/main
+    1b6755bce4befd1dd5ab52229db1ccbcf22da0f5    refs/heads/main
+
+The fix commit matched the remote main tip at the time of verification.
+
+This report is saved after that push and is committed in a follow-up
+documentation commit so it can record the verified fix commit hash.
+
+REVIEW SCOPE
+------------
+The complete diff was reviewed against the latest origin/main commit,
+8db5a353e55a0e1f6e8011f488ee0052ee6015a0.
+
+Tracked site-file diff before commit:
+
+    index.html   | 8 ++++----
+    styles.css   | 22 ++++++++++++++++++++++
+
+Untracked execution reports added:
+
+    reports/contact-link-audit.txt
+    reports/email-link-fix.txt
+    reports/ios-safari-arrow-fix.txt
+    reports/portfolio-publish.txt
+
+The requested reports/mobile-arrow-fix.txt did not exist. The mobile arrow
+execution report is reports/ios-safari-arrow-fix.txt, created by the previous
+approved arrow-fix task.
+
+reports/portfolio-publish.txt is a supporting report from the immediately
+preceding portfolio publish commit (8db5a35). It is documentation only and does
+not alter site content.
+
+reports/email-link-fix.txt is the initial email-link conversion report. Its
+older "Project Discussion" contact subject is superseded by the final
+contact-link audit and final markup, which use "General Inquiry".
+
+CHANGED FILES
+-------------
+- index.html
+- styles.css
+- reports/contact-link-audit.txt
+- reports/email-link-fix.txt
+- reports/ios-safari-arrow-fix.txt
+- reports/portfolio-publish.txt
+
+No unrelated tracked files were modified. No previous portfolio content outside
+the approved fixes was changed.
+
+CONTACT-LINK AUDIT
+------------------
+- mailto links remaining: 0
+- Gmail Compose links: 4
+- Unique Gmail Compose URLs: 3
+- Recipient on all four links: lyngsjonathan@gmail.com
+- All four links open in a new tab with rel="noopener noreferrer"
+
+Subjects and actions:
+
+1. Header — "HIRE ME"
+   Subject: Hiring Inquiry
+
+2. Hero — "Start a project"
+   Subject: Project Inquiry
+
+3. Services — "Tell me what you're building"
+   Subject: Project Inquiry
+
+4. Contact — "Discuss your project"
+   Subject: General Inquiry
+
+Gmail base URL:
+
+    https://mail.google.com/mail/?view=cm&fs=1&to=lyngsjonathan@gmail.com
+
+All target="_blank" links in the document use rel="noopener noreferrer".
+
+HTML VALIDATION
+---------------
+- HTML parse: PASS
+- Duplicate IDs: none
+- Missing internal anchor targets: none
+- Images missing alt attributes: none
+- Contact-link audit: PASS
+- New-tab link safety: PASS
+
+CSS VALIDATION
+--------------
+- Static brace balance: PASS (0)
+- Comments and string delimiters: PASS
+- Browser CSSOM parse: PASS
+- CSS rules loaded: 233
+- No CSSOM access/parse error
+- New mobile header and arrow selectors present in CSSOM:
+  .availability-arrow
+  .availability-arrow-svg
+  .availability-label-short
+  .availability-label
+
+JAVASCRIPT AND DIFF CHECKS
+--------------------------
+- node --check script.js: PASS
+- git diff --check: PASS
+- Staged diff whitespace check: PASS
+
+RESPONSIVE LAYOUT VALIDATION
+----------------------------
+Test environment: headless Chromium 153 (Brave), local static server.
+Metrics were checked at 370px, 390px, 430px, and 1280px desktop.
+
+Width  Mobile label  Arrow       Overflow  Nav overlap  Header containment
+370px  HIRE ME       12 x 12 SVG No        No           Yes
+390px  HIRE ME       12 x 12 SVG No        No           Yes
+430px  HIRE ME       12 x 12 SVG No        No           Yes
+1280px Full label    Text arrow  No        No           Yes
+
+Mobile results (370px, 390px, 430px):
+- Short "HIRE ME" label visible; full label hidden.
+- Unicode mobile arrow hidden; inline SVG visible.
+- SVG size: 12 x 12.
+- SVG stroke: rgb(203, 255, 99), width 1.25px, fill none.
+- Arrow and SVG background: transparent.
+- Arrow and SVG borders: 0px on all sides, border style none.
+- Arrow and SVG box shadow: none.
+- Arrow and SVG outline style: none.
+- Arrow and SVG border radius: 0.
+- No horizontal overflow.
+- Availability control stayed inside the header and did not overlap navigation.
+
+Measured right edges and nav gaps:
+- 370px: availability/header right 354px; gap to nav 19.375px
+- 390px: availability/header right 370px; gap to nav 13.75px
+- 430px: availability/header right 410px; gap to nav 33.75px
+
+Desktop results (1280px):
+- Full "HIRE ME FOR A PROJECT" label visible; short label hidden.
+- Original text arrow visible; mobile SVG hidden.
+- No horizontal overflow or navigation overlap.
+
+LIMITATIONS
+-----------
+- No WebKit engine or iOS Simulator was available. Safari compatibility was
+  verified as far as this environment permits: standards-based inline SVG plus
+  a headless Chromium iOS Safari user-agent smoke test at 390px. That test
+  passed with the SVG visible, text arrow hidden, no box styling, no overflow,
+  and no navigation overlap.
+- Image preview was unavailable in this session. Responsive validation used
+  computed styles and DOM geometry rather than visual screenshot inspection.
+- Gmail Compose requires the visitor to be signed in to a Google account. The
+  compose URLs were not changed or shortened, and Gmail availability itself is
+  external to this site.
+- No manual deployment was performed. GitHub Pages should deploy from the
+  existing main-branch configuration.
+
+FINAL STATUS
+------------
+The fix commit was pushed successfully and verified on origin/main. This report
+was saved afterward and committed in a follow-up documentation commit. No
+manual deployment was performed.
