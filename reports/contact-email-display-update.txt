@@ -1,0 +1,129 @@
+CONTACT EMAIL DISPLAY UPDATE REPORT
+Date: 2026-12-04
+Repository: /home/jonathan/myportfolioweb
+Branch: main
+Status: Changes made locally. Not committed or pushed.
+
+================================================================================
+1. LATEST REQUIREMENT
+================================================================================
+
+In the Contact section:
+- Display an envelope/email icon followed by lyngsjonathan@gmail.com.
+- Keep the email address as plain, selectable text.
+- Do not make the email address clickable.
+- Do not use a mailto link.
+- Keep the existing Gmail Compose contact button unchanged.
+- Style it neatly and keep it responsive on desktop and mobile.
+
+This replaces the earlier mailto-link version from the previous update.
+
+================================================================================
+2. CHANGED FILES
+================================================================================
+
+index.html
+- Replaced the previous `.contact-email` mailto anchor with a non-clickable span.
+- Added a decorative inline envelope SVG with `aria-hidden="true"` and
+  `focusable="false"`.
+- Added the email address as plain text inside `.contact-email-text`.
+- Left the existing Gmail Compose link unchanged.
+
+Final markup:
+<span class="contact-email">
+  <svg class="contact-email-icon" ... aria-hidden="true" focusable="false">
+    ...envelope outline...
+  </svg>
+  <span class="contact-email-text">lyngsjonathan@gmail.com</span>
+</span>
+
+No `href`, `mailto:`, anchor, button, or JavaScript click behaviour is attached to
+the email address.
+
+styles.css
+- Replaced the old clickable-looking underlined email styling.
+- Added a non-interactive inline-flex layout with an acid-coloured envelope icon.
+- Preserved the existing mono typography and muted text colour.
+- Added selectable-text behaviour and wrapping protection for narrow screens.
+
+Added styles:
+.contact-email {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  max-width: 100%;
+  margin-top: 18px;
+  color: #b9bbaf;
+  font: 11px var(--mono);
+  letter-spacing: .02em;
+  cursor: text;
+  -webkit-user-select: text;
+  user-select: text;
+}
+.contact-email-icon {
+  flex: none;
+  color: var(--acid);
+}
+.contact-email-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+reports/contact-email-display-update.txt
+- Updated this report to match the latest non-clickable implementation.
+
+================================================================================
+3. RESPONSIVE REVIEW
+================================================================================
+
+Desktop:
+- The envelope icon and email sit together on their own line below the existing
+  Gmail Compose link.
+- The acid icon matches the portfolio accent colour while the email text stays
+  muted and readable.
+
+Mobile:
+- The contact column remains a single column as before.
+- `max-width: 100%` and `overflow-wrap: anywhere` prevent the email from
+  overflowing on narrow screens.
+- Icon and text remain aligned through the inline-flex layout.
+- No existing spacing, colours, or responsive rules were changed.
+
+================================================================================
+4. VALIDATION RESULTS
+================================================================================
+
+- `git diff --check`: PASS, no whitespace errors.
+- Python HTML parser: 0 errors; tags balanced.
+- `npx html-validate` with existing project markup conventions disabled:
+  PASS, no errors.
+- `npx csstree-validator styles.css`: PASS, no errors.
+- CSS brace balance: 375 opening / 375 closing braces, balanced.
+- Mailto check: no `mailto:` link remains for the Contact email.
+- Clickability check: the email is inside a `<span>`, not an `<a>` or `<button>`.
+- Existing Gmail Compose URL remains present and unchanged.
+- Email text remains visible as `lyngsjonathan@gmail.com`.
+
+Note on html-validate:
+- The default configuration flags pre-existing project-wide conventions such as
+  lowercase `<!doctype html>`, self-closing void elements, and raw ampersands.
+  Validation used a config aligned with the existing project conventions; the
+  document is structurally valid.
+
+================================================================================
+5. GIT STATE
+================================================================================
+
+Current working tree also includes the previous uncommitted Salon Appointment
+Booking portfolio update. This task changed only the Contact email markup/styles
+and refreshed this report.
+
+Modified files:
+- index.html
+- styles.css
+
+Untracked reports:
+- reports/salon-project-portfolio-update.txt (from the earlier Salon project task)
+- reports/contact-email-display-update.txt (this report)
+
+No commit or push was performed.

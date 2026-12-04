@@ -1,0 +1,178 @@
+SALON APPOINTMENT BOOKING — PORTFOLIO UPDATE REPORT
+Date: 2026-12-04
+Repository: /home/jonathan/myportfolioweb
+Branch: main
+Status: Changes made locally. Not committed, pushed, or deployed.
+
+================================================================================
+1. SOURCE REVIEW
+================================================================================
+
+Inspected the actual GitHub repository and README before writing the card copy:
+https://github.com/JonathanLyngdoh/Salon-Appointment-Booking
+
+Repository facts used:
+- Project name: Kynspal Striver Salon
+- Mobile-first salon appointment booking PWA.
+- React 19 + TypeScript + Vite 6.
+- React Router, React Hook Form, Zod, Firebase Authentication, Cloud Firestore,
+  lucide-react icons, hand-written service worker and web app manifests.
+- 90-day rolling appointment calendar using the Asia/Kolkata timezone.
+- Service selection with live pricing and duration.
+- Availability based on weekday business hours, operating periods, existing
+  bookings, holidays, blocked dates, and blocked time ranges.
+- Transactional per-minute slot locks to prevent double booking.
+- Online UPI payment flow using a salon-provided QR image and payment reference;
+  payments are verified manually by the owner.
+- Pay-at-salon option.
+- Booking confirmation with booking ID, rescheduling and cancellation.
+- Private owner dashboard for bookings, payments, services, business hours,
+  closures, and salon settings.
+- Installable PWA with manifest, service worker, offline shell, and install prompt.
+- README explicitly states the project has not been deployed and no production
+  Firebase project, live customer data, or payment gateway is included.
+
+No screenshots, deployment claims, or live demo links were invented.
+
+================================================================================
+2. CHANGED FILES
+================================================================================
+
+index.html
+- Added the Salon Appointment Booking project as the third featured project card,
+  immediately after LendLoop and WorkTrack.
+- GitHub link points to:
+  https://github.com/JonathanLyngdoh/Salon-Appointment-Booking
+- No live demo link was added.
+- Updated the Frontend technology stack list with genuinely missing technologies:
+  React Router, React Hook Form, Zod, Lucide React.
+- Updated the Frontend Development expertise description to mention Vite,
+  installable PWAs with offline shells, and form validation.
+- Did not reorder or remove the existing LendLoop and WorkTrack cards.
+- Did not change unrelated portfolio sections.
+
+styles.css
+- Added `.art-salon` CSS-only artwork background
+  (radial gradient: #2f2228 -> #1a1217 -> #120f11).
+- Added `.art-salon .project-mark` sizing so the longer "SalonBook." wordmark fits
+  cleanly across desktop and mobile.
+- Reused the existing orange sticker treatment for the "90-DAY CALENDAR" sticker
+  by extending the existing WorkTrack sticker rule.
+
+reports/salon-project-portfolio-update.txt
+- Added this execution report.
+
+================================================================================
+3. PROJECT CARD CONTENT
+================================================================================
+
+Card type:
+BOOKING SYSTEM · REACT + FIREBASE
+
+Display title:
+Salon Appointment Booking
+
+Card artwork:
+- Label: KYNSPAL STRIVER SALON · PWA
+- CSS wordmark: SalonBook.
+- Sticker: 90-DAY CALENDAR
+- Background: warm salon-toned radial gradient, consistent with the existing
+  LendLoop and WorkTrack card structure.
+- Uses the existing grid texture, orbit, wordmark, and sticker system. No image
+  or screenshot assets were added.
+
+Summary:
+"A mobile-first salon appointment booking PWA where customers can browse
+services, check available time slots, book appointments and manage upcoming
+reservations."
+
+Feature line:
+"Also includes: Transactional minute-based slot locking, UPI QR payments with
+manual verification or pay-at-salon, booking confirmation, rescheduling and
+cancellation, an installable PWA with an offline shell, and a private owner
+dashboard for bookings, services, payments, business hours and closures."
+
+Technology tags:
+React 19, TypeScript, Vite, React Router, Firebase Authentication,
+Cloud Firestore, React Hook Form, Zod, Lucide React.
+
+GitHub link:
+https://github.com/JonathanLyngdoh/Salon-Appointment-Booking
+
+Live demo link:
+None. The repository README states the project has not been deployed.
+
+================================================================================
+4. VALIDATION RESULTS
+================================================================================
+
+HTML structure:
+- Python HTML parser check: 0 errors, all tags balanced.
+- `npx html-validate` with the project's existing markup conventions
+  (lowercase doctype, self-closing void elements, raw ampersands) disabled:
+  PASS, no errors.
+- Note: the default html-validate config flags pre-existing project-wide
+  conventions such as `<meta />`, `<br />`, lowercase `<!doctype html>`, and raw
+  `&` characters. Those are existing style differences, not new structural
+  errors introduced by this change.
+
+CSS:
+- `npx csstree-validator styles.css`: PASS, no errors.
+- Brace balance check: 373 opening / 373 closing braces, balanced.
+- `git diff --check`: PASS, no whitespace errors.
+
+Links:
+- HEAD/GET checks returned HTTP 200 for:
+  - https://github.com/JonathanLyngdoh/Salon-Appointment-Booking
+  - https://github.com/JonathanLyngdoh/lendloop
+  - https://github.com/JonathanLyngdoh/worktrack
+  - https://github.com/JonathanLyngdoh?tab=repositories
+  - https://github.com/JonathanLyngdoh/JonathanLyngdoh.github.io
+- Existing LendLoop and WorkTrack links were not changed.
+
+Responsive review:
+- The new card uses the same `.work-card`, `.project-card`, `.project-art`,
+  `.project-info`, and `.tech-tags` classes as the existing cards.
+- The existing responsive grid rules apply automatically:
+  two columns on desktop; one column at 620px and below.
+- The Salon wordmark uses a dedicated clamp size so it fits the wider label
+  without changing the existing LendLoop or WorkTrack wordmark sizes.
+- No horizontal overflow or layout changes were introduced in the shared card
+  rules.
+- Limitation: no headless browser or screenshot tool is installed in this
+  environment, so visual verification was done by code review against the
+  existing breakpoints rather than automated visual regression testing.
+
+================================================================================
+5. LIMITATIONS / NOTES
+================================================================================
+
+- The portfolio remains a static HTML/CSS/JavaScript site. No build step or
+  framework was introduced.
+- The Salon card intentionally has no live demo link because the source
+  repository has not been deployed.
+- Payments are manually verified by the salon owner in the project; no payment
+  gateway is implied.
+- The project README lists several production considerations, including
+  minute-lock completeness, business-hours enforcement, rate limiting, and manual
+  UPI verification. These are not advertised as production-ready guarantees on
+  the portfolio card.
+- The `Lucide React`, `React Router`, `React Hook Form`, and `Zod` stack entries
+  were added because they were missing from the existing Frontend list and are
+  part of this project. Existing entries were not duplicated.
+- PWA capability was added to the Frontend Development expertise description
+  because the existing Technical Expertise section did not mention installable
+  PWAs or offline shells.
+
+================================================================================
+6. GIT STATE
+================================================================================
+
+Modified files:
+- index.html
+- styles.css
+
+New file:
+- reports/salon-project-portfolio-update.txt
+
+No commit, push, or deploy was performed. The working tree is ready for review.
