@@ -6,6 +6,18 @@ A personal portfolio built with plain HTML, CSS, and JavaScript for GitHub Pages
 
 Open `index.html` in a browser, or serve this directory with any static file server.
 
+To preview the WorkTrack screenshot correctly, use the included zero-dependency
+server so `.webp` is served as `image/webp`:
+
+```bash
+python serve.py
+```
+
+Then open http://127.0.0.1:8000/. Some servers (including
+`python -m http.server` on Windows) send `.webp` as
+`application/octet-stream`, which makes the full-size screenshot download
+instead of opening in a browser tab.
+
 ## Customize
 
 - Update the copy and links in `index.html`.

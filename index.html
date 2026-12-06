@@ -165,28 +165,12 @@
 
       <section class="work page-width section-space" id="work" aria-labelledby="work-title">
         <div class="section-label reveal-item"><span>05</span> WORK &amp; CODE <i></i><span class="section-side-note">SELECTED PROJECTS ↗</span></div>
-        <div class="work-heading reveal-item"><h2 class="section-title" id="work-title">See what<br />I’ve <em>built.</em></h2><p>Selected projects, source code and experiments. Ask me about the build behind any of them.</p></div>
+        <div class="work-heading reveal-item"><h2 class="section-title" id="work-title">See what<br />I’ve <em>built.</em></h2><p>Selected client work, personal projects and experiments. Ask me about the build behind any of them.</p></div>
+        <aside class="client-projects-intro reveal-item" aria-labelledby="client-projects-title">
+          <div class="client-projects-intro-head"><span aria-hidden="true">✳</span><h3 id="client-projects-title">Real-world Client Projects</h3></div>
+          <p>Beyond personal and experimental projects, I’ve developed software solutions for clients that are actively used in real-world operations.</p>
+        </aside>
         <div class="work-grid">
-          <article class="work-card project-card reveal-item">
-            <div class="card-art project-art art-lendloop">
-              <span class="card-art-label">NEIGHBORHOOD TOOL LENDING · FULL-STACK</span>
-              <div class="project-emblem">
-                <span class="project-orbit" aria-hidden="true"></span>
-                <span class="project-mark">Lend<span>Loop</span><i>.</i></span>
-                <span class="project-sticker">BORROW<br />LEND<br />RETURN</span>
-              </div>
-            </div>
-            <div class="project-info">
-              <span class="card-type">MARKETPLACE <i>·</i> NEXT.JS + CONVEX</span>
-              <h3>LendLoop</h3>
-              <p class="project-summary">A neighborhood tool-lending marketplace where users can list tools, request loans, approve or decline requests, manage active loans and mark returns.</p>
-              <p class="project-features"><strong>Also includes:</strong> Admin moderation and n8n automation for borrow-request notifications and overdue reminders.</p>
-              <ul class="tech-tags" aria-label="Technologies used in LendLoop">
-                <li>Next.js App Router</li><li>TypeScript</li><li>Tailwind CSS</li><li>shadcn/ui</li><li>Clerk</li><li>Convex</li><li>n8n</li>
-              </ul>
-              <a class="project-github" href="https://github.com/JonathanLyngdoh/lendloop" target="_blank" rel="noopener noreferrer">View on GitHub <span>↗</span></a>
-            </div>
-          </article>
           <article class="work-card project-card reveal-item">
             <div class="card-art project-art art-worktrack">
               <span class="card-art-label">WORK HOURS · GPS CHECK-IN</span>
@@ -199,8 +183,20 @@
             <div class="project-info">
               <span class="card-type">WORK HOURS SYSTEM <i>·</i> REACT + FIREBASE</span>
               <h3>WorkTrack</h3>
-              <p class="project-summary">A student and employee work hours management system for private educational institutions.</p>
+              <ul class="project-badges" aria-label="WorkTrack project status">
+                <li class="badge-client">Client Project</li>
+                <li>Paid Development</li>
+                <li class="badge-active">In Active Use</li>
+              </ul>
+              <p class="project-summary">A web application developed for a university to track and manage student and employee work hours.</p>
+              <p class="project-client-note">Developed as a paid client engagement and currently in active use.</p>
               <p class="project-features"><strong>Core features:</strong> Student and administrator roles, GPS-validated check-in/check-out, attendance history, administrative corrections, audit logs and printable monthly reports.</p>
+              <figure class="project-screenshot">
+                <a class="project-screenshot-link" href="assets/projects/worktrack-dashboard.webp" target="_blank" rel="noopener noreferrer" aria-label="View a larger version of the redacted WorkTrack dashboard screenshot">
+                  <img src="assets/projects/worktrack-dashboard.webp" alt="Redacted dashboard screenshot of the WorkTrack student work-hours management application." width="1892" height="910" loading="lazy" decoding="async" />
+                  <span class="project-screenshot-caption"><span>Redacted dashboard preview</span><span>View larger <b aria-hidden="true">↗</b></span></span>
+                </a>
+              </figure>
               <ul class="tech-tags" aria-label="Technologies used in WorkTrack">
                 <li>React</li><li>TypeScript</li><li>Vite</li><li>Tailwind CSS</li><li>Firebase Authentication</li><li>Cloud Firestore</li>
               </ul>
@@ -219,12 +215,41 @@
             <div class="project-info">
               <span class="card-type">BOOKING SYSTEM <i>·</i> REACT + FIREBASE</span>
               <h3>Salon Appointment Booking</h3>
+              <ul class="project-badges" aria-label="Salon Appointment Booking project status">
+                <li class="badge-client">Client Project</li>
+                <li>Paid Development</li>
+                <li class="badge-active">In Active Use</li>
+              </ul>
               <p class="project-summary">A mobile-first salon appointment booking PWA where customers can browse services, check available time slots, book appointments and manage upcoming reservations.</p>
+              <p class="project-client-note">Developed as a paid client engagement and currently in active use.</p>
               <p class="project-features"><strong>Also includes:</strong> Transactional minute-based slot locking, UPI QR payments with manual verification or pay-at-salon, booking confirmation, rescheduling and cancellation, an installable PWA with an offline shell, and a private owner dashboard for bookings, services, payments, business hours and closures.</p>
               <ul class="tech-tags" aria-label="Technologies used in Salon Appointment Booking">
                 <li>React 19</li><li>TypeScript</li><li>Vite</li><li>React Router</li><li>Firebase Authentication</li><li>Cloud Firestore</li><li>React Hook Form</li><li>Zod</li><li>Lucide React</li>
               </ul>
               <a class="project-github" href="https://github.com/JonathanLyngdoh/Salon-Appointment-Booking" target="_blank" rel="noopener noreferrer">View on GitHub <span>↗</span></a>
+            </div>
+          </article>
+          <article class="work-card project-card reveal-item">
+            <div class="card-art project-art art-lendloop">
+              <span class="card-art-label">NEIGHBORHOOD TOOL LENDING · FULL-STACK</span>
+              <div class="project-emblem">
+                <span class="project-orbit" aria-hidden="true"></span>
+                <span class="project-mark">Lend<span>Loop</span><i>.</i></span>
+                <span class="project-sticker">BORROW<br />LEND<br />RETURN</span>
+              </div>
+            </div>
+            <div class="project-info">
+              <span class="card-type">MARKETPLACE <i>·</i> NEXT.JS + CONVEX</span>
+              <h3>LendLoop</h3>
+              <ul class="project-badges" aria-label="LendLoop project status">
+                <li class="badge-takehome">Technical Take-Home Project</li>
+              </ul>
+              <p class="project-summary">A neighborhood tool-lending marketplace where users can list tools, request loans, approve or decline requests, manage active loans and mark returns.</p>
+              <p class="project-features"><strong>Also includes:</strong> Admin moderation and n8n automation for borrow-request notifications and overdue reminders.</p>
+              <ul class="tech-tags" aria-label="Technologies used in LendLoop">
+                <li>Next.js App Router</li><li>TypeScript</li><li>Tailwind CSS</li><li>shadcn/ui</li><li>Clerk</li><li>Convex</li><li>n8n</li>
+              </ul>
+              <a class="project-github" href="https://github.com/JonathanLyngdoh/lendloop" target="_blank" rel="noopener noreferrer">View on GitHub <span>↗</span></a>
             </div>
           </article>
           <a class="work-card github-card reveal-item" href="https://github.com/JonathanLyngdoh?tab=repositories" target="_blank" rel="noopener noreferrer">

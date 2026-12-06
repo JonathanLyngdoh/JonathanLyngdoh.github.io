@@ -1,0 +1,270 @@
+PORTFOLIO WORKTRACK SCREENSHOT AND MOBILE FIX REPORT
+====================================================
+
+Date: 2026-12-06
+Repository: https://github.com/JonathanLyngdoh/JonathanLyngdoh.github.io
+Local clone: C:\Users\NEAU\projects\portfolio\my-portfolio
+Branch: main
+Starting state: working tree already contained the uncommitted client-project
+badge update from the previous task (index.html, styles.css modified; report
+untracked). Nothing had been committed or pushed.
+Ending state: still uncommitted and unpushed.
+
+
+1. WORKTRACK SCREENSHOT INTEGRATION
+-----------------------------------
+Source used:
+- C:\Users\NEAU\Downloads\NEAU_WorkTrack_Portfolio_Redacted.png
+- The file supplied with the task (already redacted).
+- Original dimensions: 1892 x 910 px (2.079:1), 32-bit ARGB PNG.
+- An older, differently named WebP in the Downloads folder was NOT used
+  because it was not the attached redacted image.
+
+Output asset:
+- Path: assets/projects/worktrack-dashboard.webp
+- Format: WebP (RIFF/WEBP signature verified)
+- Dimensions: 1892 x 910 px (unchanged from the source PNG)
+- Size: 60,734 bytes
+- SHA-256: 8BCFEFE64D75CCE2CDD01EC4344A5521694FB328A44C607406DFF40566AAA553
+- The redacted PNG was decoded and re-encoded to WebP at quality 0.95. No content
+  was cropped, retouched, or redesigned; the conversion only encoded the existing
+  redacted image as WebP, and no metadata from the source was carried over.
+
+Placement:
+- Inside the WorkTrack project card, after the "Core features" paragraph and
+  directly before the technology tags.
+- Markup (index.html lines 194-200):
+
+    <figure class="project-screenshot">
+      <a class="project-screenshot-link"
+         href="assets/projects/worktrack-dashboard.webp"
+         target="_blank" rel="noopener noreferrer"
+         aria-label="View a larger version of the redacted WorkTrack dashboard screenshot">
+        <img src="assets/projects/worktrack-dashboard.webp"
+             alt="Redacted dashboard screenshot of the WorkTrack student work-hours management application."
+             width="1892" height="910" loading="lazy" decoding="async" />
+        <span class="project-screenshot-caption">
+          <span>Redacted dashboard preview</span>
+          <span>View larger <b aria-hidden="true">↗</b></span>
+        </span>
+      </a>
+    </figure>
+
+Presentation:
+- Restrained 1px border (#34372f) with an 8px radius on the figure, 1px subtle
+  light border and 4px radius on the image, and a dark gradient backing that
+  matches the card surface.
+- Small monospace caption row: "Redacted dashboard preview" on the left and
+  "View larger ↗" on the right.
+- Subtle green border highlight on hover.
+- Clicking the image opens the full-size WebP in a new tab (zoom-in cursor).
+- The image uses width:100% and height:auto, so the browser derives height from
+  the intrinsic 1892:910 ratio. It can never be stretched. The width/height
+  attributes provide the same ratio before load, and loading="lazy" +
+  decoding="async" keep the initial page load light.
+- The exact alt text requested was used:
+  "Redacted dashboard screenshot of the WorkTrack student work-hours management
+  application."
+- On small screens the screenshot shrinks with the card (221.6 px wide at a
+  320 px viewport) and stays inside the card.
+
+Privacy:
+- Only the supplied redacted PNG was used.
+- No university, student, administrator, or other identifying names were added
+  to the page, the caption, the alt text, or this report.
+- No hidden or blurred data was recovered.
+- No live URL, client identity, payment detail, or usage claim was added.
+
+
+2. 320PX MOBILE OVERFLOW: ROOT CAUSE
+-------------------------------------
+Measured on the original HEAD checkout at a 320 px viewport (Windows Chrome,
+15 px scrollbar, so document clientWidth = 305 px):
+
+- Header: .site-header was a single non-wrapping flex row
+  (display:flex; flex-wrap:nowrap; justify-content:space-between).
+- Header width at <=370px: calc(100% - 32px) = 273 px (left 16, right 289).
+- Its three children could not shrink below their content:
+    .wordmark       29 px
+    .site-nav      195 px (5 links, 10 px gaps, 9 px font)
+    .availability   75 px (HIRE ME label + arrow, nowrap)
+    combined       299 px
+- 299 px of content inside a 273 px box => 26 px of overflow inside the header.
+  Since the HIRE ME control is the last item, it ended at x = 315 px, which is
+  10 px past clientWidth = 305 px.
+- Result: document scrollWidth = 315 px at a 305 px viewport = exactly the
+  10 px page overflow reported earlier.
+
+The cause was therefore layout width, not the nav text size alone and not a
+single oversized element. It was the sum of the three non-shrinkable header
+items in one non-wrapping flex row below roughly 380 px.
+
+No `overflow-x: hidden` was added as a workaround. The existing body already had
+`overflow-x: hidden` in the original project; the fix is structural and the
+overflow is actually gone (scrollWidth now equals clientWidth at every tested
+width).
+
+
+3. EXACT FIX IMPLEMENTED
+------------------------
+Added a narrow-screen header layout in styles.css (lines 158-166):
+
+    /* Very narrow screens: keep the logo and HIRE ME control on one row,
+       move navigation to a second row inside the existing header height. */
+    @media(max-width:380px){
+      .site-header{display:grid;grid-template-columns:1fr auto;
+        grid-template-areas:"logo hire" "nav nav";align-items:center;
+        align-content:center;row-gap:5px;height:auto;min-height:70px;
+        padding:8px 0 7px}
+      .wordmark{grid-area:logo}
+      .availability{grid-area:hire;justify-self:end}
+      .site-nav{grid-area:nav;width:100%;justify-content:space-between;gap:6px}
+    }
+
+Why this works:
+- Row 1 holds only the logo (29 px) and the HIRE ME control (75 px), which fit
+  easily in the 273 px header at 320 px.
+- Row 2 holds the navigation across the full header width. The nav needs 195 px,
+  so it fits with room to spare.
+- The breakpoint is 380 px, not 360 px, because 361-379 px was still a tight,
+  visually cramped single row (the CTA overhung the header edge by up to 7 px).
+- The header keeps its 1px bottom rule, horizontal alignment, typography,
+  colors, hover behavior, and 70 px height. It is not hidden or collapsed; all
+  navigation links and HIRE ME remain visible and usable.
+- Nothing changes above 380 px: 381 px and larger still use the original
+  single-row flex header (620 px and 390 px were also re-verified).
+
+Also adjusted the WorkTrack image to pure width-driven sizing during this task:
+    .project-screenshot img{display:block;width:100%;height:auto;...}
+This replaced an earlier max-height clamp that could nudge the rendered height
+by under 1 px. With height:auto, the aspect ratio is preserved by construction
+at every width.
+
+
+4. RESPONSIVE VERIFICATION
+--------------------------
+Tested in Chromium through Playwright against the local static server
+(http://127.0.0.1:8123/). Each row below is a fresh page load at that width.
+"Scroll" is documentElement.scrollWidth; "Client" is clientWidth. A non-zero
+difference would be horizontal page overflow.
+
+Width | Client | Scroll | Overflow | Header layout | HIRE ME right | Header right | Header overlap | Card width | Image (w x h) | Image inside card
+------+--------+--------+----------+---------------+---------------+--------------+----------------+------------+----------------+------------------
+1440  | 1425   | 1425   | 0 px     | flex          | 1352          | 1352         | no             | 551        | 493.8 x 238.3  | yes
+1024  | 1009   | 1009   | 0 px     | flex          | 961           | 961          | no             | 447        | 390.2 x 188.5  | yes
+820   | 805    | 805    | 0 px     | flex          | 779           | 779          | no             | 367        | 310.2 x 150.0  | yes
+620   | 605    | 605    | 0 px     | flex          | 585           | 585          | no             | 565        | 513.6 x 247.9  | yes
+390   | 375    | 375    | 0 px     | flex          | 355           | 355          | no             | 335        | 284.0 x 137.4  | yes
+360   | 345    | 345    | 0 px     | grid (2 rows) | 329           | 329          | no             | 313        | 261.6 x 126.7  | yes
+320   | 305    | 305    | 0 px     | grid (2 rows) | 289           | 289          | no             | 273        | 221.6 x 107.4  | yes
+
+Additional boundary checks:
+- 381, 385, 389 px: flex header, no overflow, HIRE ME inside the header and the
+  viewport.
+- 380, 379, 375, 370 px: grid header, no overflow, HIRE ME inside the header.
+- No overlap between wordmark, navigation, and HIRE ME at any tested width.
+- No card content overflow (project-info scrollHeight equals clientHeight) and
+  no horizontal overflow from the screenshot, badges, or notes.
+- The project grid stays two columns at 1440/1024/820 and one column at 620 and
+  below, as before.
+- The screenshot keeps its 1892:910 ratio at every width; only its width is
+  constrained.
+
+
+5. VALIDATION AND CONSOLE RESULTS
+---------------------------------
+- JavaScript syntax: PASS. `node --check script.js`.
+- CSS syntax: PASS. `npx csstree-validator styles.css`.
+- HTML structure: PASS. `npx html-validate` with the repository's pre-existing
+  style-only rules disabled (doctype casing, void-element self-closing style,
+  raw ampersand style). No structural errors.
+- Default html-validate: only the same pre-existing style-convention errors
+  reported before this task; no new errors.
+- Whitespace: PASS. `git diff --check`.
+- Browser console: no console errors and no uncaught page errors at any tested
+  width.
+- Network: the WorkTrack WebP returns 200 and decodes as 1892 x 910. The only
+  failed request is the pre-existing missing /favicon.ico (404), unchanged by
+  this task.
+- Image painting: verified `img.complete === true`,
+  `naturalWidth === 1892`, `naturalHeight === 910`, and the asset visually
+  renders in the card at desktop and 320 px.
+- Lint / TypeScript / production build: NOT APPLICABLE. The repository still has
+  no package.json, lint script, tsconfig, bundler, tests, or CI workflow.
+
+
+6. FILES CHANGED
+----------------
+Modified:
+- index.html
+  Added the WorkTrack screenshot figure/link/caption between the feature
+  paragraph and the technology tags. No other content changed in this task.
+- styles.css
+  Added the screenshot presentation rules, the 620 px screenshot spacing tweak,
+  and the <=380 px two-row header layout.
+
+Added:
+- assets/projects/worktrack-dashboard.webp
+  Redacted WorkTrack screenshot converted from the supplied PNG.
+- PORTFOLIO_WORKTRACK_SCREENSHOT_AND_MOBILE_FIX_REPORT.txt
+  This report.
+
+Still present from the previous task (unchanged here):
+- PORTFOLIO_CLIENT_PROJECTS_UPDATE_REPORT.txt (untracked report).
+- The earlier client-project badge, intro, reorder, and note changes in
+  index.html and styles.css.
+
+Unchanged: README.md, script.js, profile.jpg, reports/, and all other files.
+No dependencies, fonts, or external scripts were added.
+
+
+7. PRESERVATION CHECKS
+----------------------
+- Project name remains "WorkTrack"; it was not renamed to "NEAU WorkTrack".
+- Client Project, Paid Development, and In Active Use badges are unchanged.
+- The "Developed as a paid client engagement and currently in active use." note
+  is unchanged.
+- The WorkTrack summary still reads: "A web application developed for a
+  university to track and manage student and employee work hours."
+- No live website link was added; the only new link opens the local image file.
+- LendLoop, the GitHub card, the portfolio card, and all unrelated sections were
+  not modified in this task.
+- Design system, typography, colors, spacing rhythm, and animations are
+  preserved. The new elements reuse existing variables and styles.
+- The image is keyboard focusable through the existing global
+  `:focus-visible` outline.
+
+
+8. REMAINING ISSUES
+-------------------
+- None introduced by this task.
+- Pre-existing: /favicon.ico is missing and returns 404. Unrelated.
+- Pre-existing: the mobile HIRE ME control intentionally hides its text label
+  below 620 px and shows the pulsing dot plus arrow, as it did before this task.
+  It remains usable and now always sits inside the header.
+- Note: at 620 px the screenshot is 513.6 px wide because the single-column card
+  is 565 px wide; that is expected and fits without overflow.
+
+
+9. GIT STATUS AND READINESS
+---------------------------
+`git status --short`:
+  M  index.html
+  M  styles.css
+  ?? PORTFOLIO_CLIENT_PROJECTS_UPDATE_REPORT.txt   (from the previous task)
+  ?? assets/                                      (new screenshot asset)
+  ?? PORTFOLIO_WORKTRACK_SCREENSHOT_AND_MOBILE_FIX_REPORT.txt (this report)
+
+`git diff --stat` (tracked files only):
+  index.html | 69 ++++++++++++++++++++++++++++++++++++++++----------------------
+  styles.css | 28 ++++++++++++++++++++++++-
+  2 files changed, 74 insertions(+), 23 deletions(-)
+
+Nothing was committed and nothing was pushed. The working tree contains the
+intended changes plus the two report files.
+
+The portfolio is ready for review and publishing once you are satisfied with the
+content. Suggested commit message:
+  feat: add WorkTrack screenshot and fix narrow header overflow
+
+Validation performed against the local preview only; no deployment was made.

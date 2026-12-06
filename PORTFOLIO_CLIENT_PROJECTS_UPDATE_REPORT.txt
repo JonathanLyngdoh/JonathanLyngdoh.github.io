@@ -1,0 +1,179 @@
+PORTFOLIO CLIENT PROJECTS UPDATE REPORT
+=======================================
+
+Date: 2026-12-06
+Repository: https://github.com/JonathanLyngdoh/JonathanLyngdoh.github.io
+Local clone: C:\Users\NEAU\projects\portfolio\my-portfolio
+Branch: main
+Starting commit: c956283 (feat: add salon booking project and contact email)
+Starting working tree: clean (nothing to commit, up to date with origin/main)
+
+
+1. INSPECTION SUMMARY
+--------------------
+The repository is a static personal portfolio built with plain HTML, CSS, and
+JavaScript for GitHub Pages. There is no framework, package manager, bundler,
+TypeScript setup, test runner, linter configuration, or CI workflow.
+
+Key files inspected:
+- index.html      Single-page portfolio markup and all project card content.
+- styles.css      Complete custom design system and responsive rules.
+- script.js       Scroll progress, reveal animations, cursor glow, and portrait
+                  parallax.
+- profile.jpg     Portrait asset.
+- README.md       Local run and GitHub Pages deployment notes.
+- reports/        Earlier implementation reports (left untouched).
+
+Design system:
+- Dark theme with acid-green (#cbff63) and orange (#ff7547) accents.
+- Manrope for display text, DM Sans for body copy, DM Mono for labels/badges.
+- CSS custom properties for colors, fonts, and easing.
+- Project cards are plain semantic <article> elements in index.html. There is
+  no project data file or JavaScript-generated card rendering.
+- Responsive breakpoints already exist at 820px, 620px, and 370px.
+
+The starting branch was main, the working tree was clean, and no existing files
+were overwritten or deleted during the work.
+
+
+2. CONTENT AND UI CHANGES
+-------------------------
+A. Real-world client projects introduction
+- Added a compact, bordered intro band directly above the project grid, inside
+  the existing Work & Code section.
+- Heading: "Real-world Client Projects"
+- Description: "Beyond personal and experimental projects, I’ve developed
+  software solutions for clients that are actively used in real-world
+  operations."
+- Styled with the existing acid-green accent, orange star motif, dark gradient,
+  and monospace/display typography so it reads as part of the current identity.
+- Added an accessible <aside> labelled by the new heading.
+
+B. WorkTrack
+- Rewrote the summary to: "A web application developed for a university to track
+  and manage student and employee work hours."
+- Added three status badges: Client Project, Paid Development, In Active Use.
+- Added the requested note: "Developed as a paid client engagement and currently
+  in active use."
+- Preserved the existing core-feature copy, technology tags, and GitHub link.
+- No university name, client name, deployment URL, or payment detail was invented.
+
+C. Salon Appointment Booking
+- Added the same three status badges: Client Project, Paid Development,
+  In Active Use.
+- Added the requested note: "Developed as a paid client engagement and currently
+  in active use."
+- Preserved the existing PWA summary, feature list, existing "KYNSPAL STRIVER
+  SALON" art label, technology tags, and GitHub link.
+- No new client, payment, deployment, or usage details were invented.
+
+D. Project badges
+- Added a consistent badge row below each project title.
+- "Client Project" uses the acid-green accent and a subtle tinted background.
+- "Paid Development" uses the neutral outlined badge style.
+- "In Active Use" uses a neutral badge with a small green status dot plus visible
+  text, so status is not conveyed by color alone.
+- Badges wrap naturally and are sized in the existing DM Mono label style.
+- Only WorkTrack and Salon Appointment Booking receive the three client badges.
+- LendLoop now carries a single, visually distinct dashed badge:
+  "Technical Take-Home Project".
+- No paid/client badges were added to LendLoop, the GitHub card, or the portfolio
+  website card.
+
+E. Project order
+- Reordered the project cards so the two real client projects appear first:
+  WorkTrack, Salon Appointment Booking, LendLoop, GitHub repositories card, and
+  Portfolio website card.
+- This keeps the new "Real-world Client Projects" introduction directly tied to
+  the client work that follows, while keeping LendLoop clearly separated as a
+  take-home project.
+- The supporting Work & Code sentence was updated to: "Selected client work,
+  personal projects and experiments. Ask me about the build behind any of them."
+
+F. Styling details
+- Added .client-projects-intro styles using existing color variables and spacing.
+- Added .project-badges and .project-client-note styles.
+- Added responsive stacking for the intro band at 620px and below.
+- No new dependencies, fonts, scripts, or colors were introduced.
+- No unrelated sections were redesigned.
+
+
+3. RESPONSIVE AND ACCESSIBILITY VERIFICATION
+--------------------------------------------
+- The intro band uses a two-column label/description layout on desktop and a
+  single-column stack below 620px.
+- The project grid keeps its existing two-column desktop/tablet layout and its
+  existing single-column mobile layout.
+- Badge rows use flex-wrap, so narrow screens wrap to multiple lines instead of
+  overflowing or stretching cards.
+- Verified card text, badges, and notes fit inside cards at 1440, 1024, 768, 390,
+  360, and 320 CSS-pixel viewports.
+- The section itself stays inside the viewport at every tested width.
+- Badge lists have card-specific aria-labels: "WorkTrack project status",
+  "Salon Appointment Booking project status", and "LendLoop project status".
+- The intro is an <aside> with aria-labelledby pointing to its heading.
+- Status badges use visible text, and the active status pairs its dot with text.
+- Existing heading hierarchy and semantic article structure are preserved.
+
+
+4. CHECKS PERFORMED AND RESULTS
+-------------------------------
+- Git starting state: PASS. Branch main, clean working tree, up to date with
+  origin/main at c956283.
+- JavaScript syntax: PASS. `node --check script.js`.
+- CSS syntax: PASS. `npx csstree-validator styles.css`.
+- HTML structure: PASS. Ran html-validate with the repository's pre-existing
+  style-only rules disabled (doctype casing, void-element self-closing style,
+  raw ampersand style). No structural HTML errors.
+- Default html-validate run: 26 style-rule errors. All are pre-existing project
+  conventions (lowercase doctype, self-closing void elements, and raw ampersands
+  in existing copy). The unmodified baseline produced the same issues; none were
+  introduced by this change.
+- TypeScript check: NOT APPLICABLE. No TypeScript files, tsconfig, or package
+  scripts exist.
+- Lint check: NOT APPLICABLE as a project script. No linter is configured.
+- Production build: NOT APPLICABLE. This is a static HTML/CSS/JS site with no
+  build step or package.json.
+- Browser preview: Page loaded successfully. No page-script errors were observed.
+  The only console entry was a pre-existing favicon.ico 404.
+- Layout checks: No horizontal overflow from the new section or badges at 1440,
+  1024, 768, 390, 360, or 320 CSS-pixel viewports.
+- `git diff --check`: PASS. No whitespace errors.
+- Final `git diff` inspection: Only index.html and styles.css are modified. No
+  unrelated files were touched.
+
+
+5. FILES CHANGED
+----------------
+- index.html
+  Added the client-project intro, WorkTrack and Salon badges/notes/updated
+  summary, LendLoop take-home badge, card reordering, and updated work-section
+  supporting copy.
+- styles.css
+  Added intro, badge, client-note, and mobile stacking styles.
+- PORTFOLIO_CLIENT_PROJECTS_UPDATE_REPORT.txt
+  This report (new file in the repository root).
+
+Unchanged: README.md, script.js, profile.jpg, reports/, and all other files.
+
+
+6. REMAINING ISSUES
+-------------------
+- None introduced by this update.
+- Pre-existing issue: at a 320px viewport, the page is 10px wider than the
+  viewport because the existing header "HIRE ME" control extends past the right
+  edge. This was reproduced on the original HEAD checkout and is unrelated to
+  this change.
+- Pre-existing issue: the page requests /favicon.ico, which is not present,
+  producing a 404 in the console. This is unrelated to this change.
+- No deployment, payment, client identity, or usage claims were added beyond the
+  details supplied in the task.
+
+
+7. COMMIT AND PUSH STATUS
+-------------------------
+The repository is ready to commit and push when you decide to do so. Per your
+instructions, nothing has been committed or pushed.
+
+Suggested commit message:
+  feat: highlight paid client projects and status badges

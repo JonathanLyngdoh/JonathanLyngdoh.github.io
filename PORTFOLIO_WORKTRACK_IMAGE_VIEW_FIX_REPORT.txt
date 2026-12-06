@@ -1,0 +1,258 @@
+PORTFOLIO WORKTRACK IMAGE VIEW FIX REPORT
+=========================================
+
+Date: 2026-12-06
+Repository: https://github.com/JonathanLyngdoh/JonathanLyngdoh.github.io
+Local clone: C:\Users\NEAU\projects\portfolio\my-portfolio
+Branch: main
+
+Starting state: the WorkTrack screenshot and earlier client-project updates were
+still uncommitted from the previous tasks. Nothing had been committed or pushed.
+Ending state: still uncommitted and unpushed.
+
+
+1. SUMMARY
+----------
+The screenshot link and image markup were already correct:
+- The anchor points directly to assets/projects/worktrack-dashboard.webp.
+- There is no `download` attribute.
+- No JavaScript initiates or forces a download.
+- The link keeps target="_blank" and rel="noopener noreferrer".
+
+The download was caused by the local preview server, not by the portfolio code.
+The server in use (Python 3.12.10 on Windows) does not know the .webp MIME type,
+so `python -m http.server` responded with:
+
+    Content-Type: application/octet-stream
+
+When a browser navigates to an image URL served as application/octet-stream, it
+downloads the file instead of displaying it. This exactly reproduced the
+reported behavior.
+
+Fix: added a zero-dependency local preview server, `serve.py`, that maps .webp
+to image/webp, and documented it in README.md. No HTML, CSS, JavaScript, or
+image changes were required. GitHub Pages (the project's documented deployment
+target) already serves .webp with the correct image MIME type, so published
+visitors were never affected by this local-server issue.
+
+
+2. EXISTING MARKUP INSPECTED
+----------------------------
+index.html, lines 194-200:
+
+    <figure class="project-screenshot">
+      <a class="project-screenshot-link"
+         href="assets/projects/worktrack-dashboard.webp"
+         target="_blank" rel="noopener noreferrer"
+         aria-label="View a larger version of the redacted WorkTrack dashboard screenshot">
+        <img src="assets/projects/worktrack-dashboard.webp"
+             alt="Redacted dashboard screenshot of the WorkTrack student work-hours management application."
+             width="1892" height="910" loading="lazy" decoding="async" />
+        <span class="project-screenshot-caption">
+          <span>Redacted dashboard preview</span>
+          <span>View larger <b aria-hidden="true">↗</b></span>
+        </span>
+      </a>
+    </figure>
+
+Checks on the markup:
+- href: correct relative path to the full-size WebP. PASS.
+- download attribute: absent. PASS.
+- target="_blank": present. PASS.
+- rel="noopener noreferrer": present. PASS.
+- JavaScript click/download handlers: none in script.js. PASS.
+- The entire figure (image plus caption) is inside the single anchor, so both the
+  screenshot and the "View larger" text trigger the same native link behavior.
+
+
+3. ROOT CAUSE
+-------------
+Verified with a HEAD request against the local Python preview server before any
+change:
+
+    HTTP/1.1 200 OK
+    Content-Length: 60734
+    Content-Type: application/octet-stream
+    Server: SimpleHTTP/0.6 Python/3.12.10
+
+Python's own MIME lookup on this machine confirms the gap:
+
+    python -c "import mimetypes; print(mimetypes.guess_type('a.webp'))"
+    -> (None, None)
+    python -c "import mimetypes; print(mimetypes.guess_type('a.png'))"
+    -> ('image/png', None)
+
+Because the type is unknown, SimpleHTTPRequestHandler falls back to
+application/octet-stream. The browser then treats the URL as a file to save.
+
+A Playwright click on the screenshot link before the fix confirmed the symptom:
+- A download event fired for `worktrack-dashboard.webp`.
+- No usable image tab remained.
+- The original portfolio tab stayed open.
+
+There was no Content-Disposition header, no `download` attribute, and no
+JavaScript involved. The response Content-Type alone caused the download.
+
+
+4. FIX IMPLEMENTED
+------------------
+Added serve.py at the repository root (Python standard library only, no
+dependencies). It subclasses http.server.SimpleHTTPRequestHandler and adds one
+mapping:
+
+    class PortfolioRequestHandler(http.server.SimpleHTTPRequestHandler):
+        extensions_map = {
+            **http.server.SimpleHTTPRequestHandler.extensions_map,
+            ".webp": "image/webp",
+        }
+
+It serves the current directory on 127.0.0.1 with a configurable port
+(`python serve.py [port]`, default 8000) and needs no packages.
+
+Updated README.md "Run locally" to document the correct preview command:
+
+    python serve.py
+
+and to explain that some servers (including `python -m http.server` on Windows)
+send .webp as application/octet-stream, which downloads the full-size screenshot
+instead of displaying it.
+
+After the fix, the same HEAD request returns:
+
+    HTTP/1.1 200 OK
+    Content-Length: 60734
+    Content-Type: image/webp
+
+No `Content-Disposition` header is sent.
+
+Nothing else needed changing:
+- The anchor already opens in a new tab.
+- No HTML image viewer or modal was created.
+- No JavaScript was added.
+- The screenshot asset was not modified.
+- Its styling, caption, "View larger" text, and responsive sizing are unchanged.
+
+
+5. VERIFICATION
+---------------
+All tests were run in Chromium through Playwright against
+`python serve.py 8123`, after clearing the browser cache.
+
+A. Clicking the screenshot image
+- New tab opened: PASS.
+- URL: http://127.0.0.1:8123/assets/projects/worktrack-dashboard.webp
+- Response type: image/webp.
+- Tab title: "worktrack-dashboard.webp (1892×910)" (native browser image view).
+- Image decoded: naturalWidth 1892, naturalHeight 910, complete true.
+- Download events: none.
+- Original portfolio tab: still open at its original URL.
+- The image was rendered fit-to-window with its original 1892:910 aspect ratio,
+  with the browser's normal image viewing and zoom behavior available.
+
+B. Clicking the "View larger" caption
+- New tab opened with the same image URL and image/webp type.
+- Download events: none.
+- Original tab stayed open.
+
+C. Keyboard activation
+- Focused the link and pressed Enter.
+- New tab opened with the same image URL and image/webp type.
+- Download events: none.
+
+D. Before/after comparison
+                  Before fix                    After fix
+    Content-Type  application/octet-stream        image/webp
+    Click result  file download                   image shown in a new tab
+    Download      yes, worktrack-dashboard.webp   none
+    Original tab  stays open                      stays open
+    Image size    1892 x 910                      1892 x 910 (unchanged)
+
+E. Asset integrity
+- Path: assets/projects/worktrack-dashboard.webp
+- Size: 60,734 bytes (unchanged)
+- Dimensions: 1892 x 910 (unchanged)
+- SHA-256: 8BCFEFE64D75CCE2CDD01EC4344A5521694FB328A44C607406DFF40566AAA553
+  (identical to the previous report)
+- No re-encoding, cropping, or quality change was performed in this task.
+
+F. Responsive behavior
+- index.html and styles.css were not modified in this task, so the previously
+  verified responsive behavior and screenshot sizing are preserved.
+- The native image tab scales the image to the browser window independently of
+  the portfolio layout.
+
+
+6. VALIDATION RESULTS
+---------------------
+- Python syntax: PASS. `python -m py_compile serve.py` (the generated
+  __pycache__ directory was removed afterwards).
+- JavaScript syntax: PASS. `node --check script.js`.
+- CSS syntax: PASS. `npx csstree-validator styles.css`.
+- HTML structure: PASS. `npx html-validate` with the repository's pre-existing
+  style-only rules disabled.
+- Whitespace: PASS. `git diff --check`.
+- Console: only the pre-existing /favicon.ico 404. No page errors.
+- MIME response: PASS, image/webp.
+- No `download` attribute anywhere in index.html.
+- Lint / TypeScript / build: NOT APPLICABLE. Still no package.json, tsconfig,
+  bundler, tests, or CI workflow.
+
+
+7. FILES CHANGED IN THIS TASK
+-----------------------------
+Added:
+- serve.py
+  Zero-dependency local preview server with the correct .webp MIME mapping.
+- PORTFOLIO_WORKTRACK_IMAGE_VIEW_FIX_REPORT.txt
+  This report.
+
+Modified:
+- README.md
+  Documents `python serve.py` and explains the .webp MIME requirement for local
+  preview.
+
+Unchanged in this task:
+- index.html (anchor, image markup, caption, styling hooks)
+- styles.css
+- assets/projects/worktrack-dashboard.webp
+- script.js
+- profile.jpg
+- reports/
+
+Still present from earlier uncommitted work:
+- index.html / styles.css client-project and screenshot changes.
+- PORTFOLIO_CLIENT_PROJECTS_UPDATE_REPORT.txt
+- PORTFOLIO_WORKTRACK_SCREENSHOT_AND_MOBILE_FIX_REPORT.txt
+- assets/projects/worktrack-dashboard.webp
+
+
+8. REMAINING ISSUES
+-------------------
+- None affecting the requested behavior.
+- Pre-existing: /favicon.ico returns 404 in local preview. Unrelated.
+- If a different local static server is used, it must also serve .webp as
+  image/webp. Common servers (VS Code Live Server, nginx, Apache, GitHub Pages)
+  already do; `python serve.py` is provided for the Windows Python case.
+- A user-level browser setting that forces all WebP files to download would
+  override any server; that is outside the site's control.
+
+
+9. GIT STATUS AND READINESS
+---------------------------
+`git status --short`:
+  M  README.md
+  M  index.html
+  M  styles.css
+  ?? PORTFOLIO_CLIENT_PROJECTS_UPDATE_REPORT.txt
+  ?? PORTFOLIO_WORKTRACK_SCREENSHOT_AND_MOBILE_FIX_REPORT.txt
+  ?? PORTFOLIO_WORKTRACK_IMAGE_VIEW_FIX_REPORT.txt
+  ?? assets/
+  ?? serve.py
+
+Nothing was committed and nothing was pushed.
+
+The fix is verified locally and ready for review. On GitHub Pages, the anchor
+will continue to open the WebP directly in a new tab with the browser's native
+image viewer. Suggested commit message:
+
+  fix: serve WorkTrack WebP with correct MIME type for local preview
